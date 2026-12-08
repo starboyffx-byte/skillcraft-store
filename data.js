@@ -11,7 +11,7 @@ window.APP_DATA = {
       advancePercent: 50,
       delivery: "Today (4–6 Hours)",
       popular: false,
-      bestFor: "Clinics, Local Shops, Tutors, Freelancers",
+      bestFor: "Local Shops, Gyms, Salons, Tutors, Freelancers",
       features: [
         "1-page mobile-first high-speed landing page",
         "Direct Click-to-WhatsApp booking/inquiry form",
@@ -27,7 +27,7 @@ window.APP_DATA = {
       advancePercent: 50,
       delivery: "24 Hours",
       popular: true,
-      bestFor: "Gyms, Salons, Clinics, Coaching Institutes, Real Estate",
+      bestFor: "Gyms, Salons, Agencies, Coaching Institutes, Real Estate",
       features: [
         "Full 5-section conversion website + interactive service menu",
         "Structured WhatsApp lead qualification form (Name, Service, Slot)",
@@ -56,23 +56,23 @@ window.APP_DATA = {
 
   niches: [
     {
-      id: "clinic",
-      label: "Clinics & Dentists",
-      demoTitle: "Aarogya Dental & Care Clinic",
-      demoSubtitle: "Instant Appointment Booking • Zero Missed Patient Calls",
-      badge: "Healthcare Demo",
+      id: "ai-agency",
+      label: "AI & Growth Agencies",
+      demoTitle: "NexFlow AI Automation & Growth Studio",
+      demoSubtitle: "24/7 Lead Qualification Bots & High-ROI Funnels",
+      badge: "High-Ticket Agency Demo",
       accent: "#10b981",
       highlights: [
-        "24/7 Slot Request via WhatsApp",
-        "Doctor Profile & Treatments List",
-        "1-Tap Google Maps Directions"
+        "Automated WhatsApp Lead Capture",
+        "AI Workflow & CRM Integration",
+        "Retainer Discovery Call Booking"
       ],
       services: [
-        { name: "Dental Checkup & Scaling", price: "₹499", time: "30 min" },
-        { name: "Root Canal Consultation", price: "₹799", time: "45 min" },
-        { name: "Smile Aligners Assessment", price: "Free Scan", time: "20 min" }
+        { name: "WhatsApp Lead Bot + Sheet Sync", price: "₹3,999", time: "48 Hours" },
+        { name: "10 Retention Shorts / Reels Pack", price: "₹4,999", time: "5 Days" },
+        { name: "Meta + Google Ads Funnel Setup", price: "₹5,999", time: "72 Hours" }
       ],
-      ctaLabel: "Book Clinic Slot on WhatsApp"
+      ctaLabel: "Book Strategy Call on WhatsApp"
     },
     {
       id: "gym-salon",
@@ -153,6 +153,74 @@ window.APP_DATA = {
   ],
 
   courses: [
+    {
+      id: "ai-automation-agency",
+      title: "AI Automation & Agentic Workflows (Make / n8n / Bots)",
+      category: "High-Income Skills",
+      level: "Beginner to Pro",
+      duration: "8 Hours • 22 Lessons",
+      price: 899,
+      originalPrice: 2499,
+      badge: "Top 2026 High-Income Skill",
+      summary: "Build real AI agents, WhatsApp/CRM lead bots, and no-code workflow automations for Indian & global businesses to sell monthly retainers.",
+      syllabus: [
+        "Module 1: AI Agents vs Basic Prompts — How Businesses Actually Pay",
+        "Module 2: Make.com / n8n Webhook & API Automation Flows",
+        "Module 3: Automated Lead Capture, Sheet/CRM Sync & WhatsApp Alerts",
+        "Module 4: Packaging & Pricing ₹15,000–₹50,000/mo AI Automation Retainers"
+      ]
+    },
+    {
+      id: "retention-video-editing",
+      title: "Retention Video Editing & Viral Shorts System",
+      category: "High-Income Skills",
+      level: "Beginner to Intermediate",
+      duration: "7.5 Hours • 20 Lessons",
+      price: 699,
+      originalPrice: 1999,
+      badge: "Creator Economy Demand",
+      summary: "Master pacing psychology, 3-second hooks, sound design, motion graphics, and AI caption/repurposing workflows in DaVinci Resolve & CapCut.",
+      syllabus: [
+        "Module 1: Why Basic Cuts Don't Pay — Retention Psychology & Hook Structure",
+        "Module 2: Fast B-Roll, Keyframes, Sound Effects & Color Polish",
+        "Module 3: AI Transcription, Auto-Captions & Multi-Format Shorts Scaling",
+        "Module 4: Building a 3-Video Portfolio & Landing Creator Retainers"
+      ]
+    },
+    {
+      id: "performance-marketing-ai",
+      title: "AI-Powered Performance Marketing (Meta & Google Ads)",
+      category: "High-Income Skills",
+      level: "Beginner to Pro",
+      duration: "8 Hours • 21 Lessons",
+      price: 799,
+      originalPrice: 2299,
+      badge: "High-Ticket Freelance",
+      summary: "Run profitable Meta Advantage+ & Google Performance Max campaigns with TOFU/MOFU/BOFU funnels, ROAS tracking, and AI ad-creative testing.",
+      syllabus: [
+        "Module 1: Funnel Architecture (TOFU, MOFU, BOFU) & Offer Positioning",
+        "Module 2: Meta Ads & Google Ads Setup, Pixel/Conversion Tracking",
+        "Module 3: AI-Assisted Ad Creative Hooks & Rapid A/B Split Testing",
+        "Module 4: Client Reporting Dashboards & Monthly Retainer Pricing"
+      ]
+    },
+    {
+      id: "copywriting-cro",
+      title: "Direct-Response Copywriting, CRO & AI Sales Funnels",
+      category: "High-Income Skills",
+      level: "All Levels",
+      duration: "6 Hours • 16 Lessons",
+      price: 599,
+      originalPrice: 1499,
+      badge: "Remote Income Skill",
+      summary: "Write high-converting landing pages, WhatsApp/email sales sequences, and train LLMs on brand voice for Conversion Rate Optimization.",
+      syllabus: [
+        "Module 1: Buyer Psychology, PAS/AIDA Frameworks & Irresistible Offers",
+        "Module 2: High-Converting Landing Page Wireframes & CRO Audits",
+        "Module 3: Training AI on Specific Brand Voice (Zero Generic Fluff)",
+        "Module 4: Cold Outreach Emails & Upwork/LinkedIn Client Acquisition"
+      ]
+    },
     {
       id: "ethical-cyber",
       title: "Ethical Cybersecurity & Defensive Lab Foundations",
@@ -266,14 +334,14 @@ window.APP_DATA = {
       price: 299,
       originalPrice: 999,
       badge: "Instant Zip / HTML Delivery",
-      summary: "Ready-to-deploy Clinic, Gym/Salon, and Coaching mobile landing pages with WhatsApp booking & Kotak UPI checkout built in.",
+      summary: "Ready-to-deploy AI Agency, Gym/Salon, and Coaching mobile landing pages with WhatsApp booking & Kotak UPI checkout built in.",
       includes: [
-        "Clinic Appointment Landing Template (clinic-template.html)",
+        "AI Agency & Growth Funnel Template (agency-saas-template.html)",
         "Gym & Salon Trial Funnel Template (gym-salon-template.html)",
         "Coaching & Batch Inquiry Template (coaching-template.html)",
         "1-command GitHub Pages deploy guide (₹0/mo hosting)"
       ],
-      previewUrl: "./templates/clinic-template.html"
+      previewUrl: "./templates/agency-saas-template.html"
     },
     {
       id: "whatsapp-closing-vault",
