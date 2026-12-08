@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free UPI QR, Quote &amp; WhatsApp Link Generator — SkillCraft Toolkit</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .tool-grid { display: grid; gap: 18px; }
+    .preview-card { background: #0f172a; border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 18px; }
+    .invoice-box { background: #ffffff; color: #0f172a; border-radius: 12px; padding: 18px; font-size: 0.9rem; }
+    .invoice-box h3 { margin: 0 0 6px; color: #0f172a; }
+    .invoice-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #e2e8f0; }
+    @media (min-width: 768px) { .tool-grid { grid-template-columns: 1fr 1fr; } }
+    @media print {
+      .topbar, .no-print, .footer { display: none !important; }
+      body { background: #ffffff; color: #000000; }
+      .preview-card { border: none; background: #ffffff; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark">SC</span>
+        <span>SkillCraft Business Toolkit</span>
+      </a>
+      <div class="nav-actions">
+        <a href="./index.html#packs" class="btn btn-secondary btn-sm">Template Pack (₹299)</a>
+        <a href="./index.html" class="btn btn-primary btn-sm">Back to Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="no-print" style="margin-bottom:20px;">
+        <span class="pill">100% Free Micro-Tool • Runs Offline in Browser</span>
+        <h1 style="margin:10px 0 6px;">Instant UPI QR + Client Quote + WhatsApp Link Generator</h1>
+        <p style="margin:0;color:var(--text-muted);">
+          Generate a scannable UPI payment QR (downloadable SVG), a printable 50%-advance client quote, and a direct WhatsApp booking link in 10 seconds.
+        </p>
+      </div>
+
+      <div class="tool-grid">
+        <div class="panel no-print">
+          <h2 style="margin:0 0 12px;">1. Enter Payment / Quote Details</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="tk-biz">Your Business / Brand Name</label>
+              <input id="tk-biz" class="input" value="SkillCraft Studio" />
+            </div>
+            <div class="field">
+              <label for="tk-vpa">Your Receiving UPI ID</label>
+              <input id="tk-vpa" class="input" />
+            </div>
+            <div class="field">
+              <label for="tk-client">Client / Customer Name</label>
+              <input id="tk-client" class="input" value="Sample Client" />
+            </div>
+            <div class="field">
+              <label for="tk-service">Service / Product Description</label>
+              <input id="tk-service" class="input" value="Same-Day Business Website + WhatsApp Booking" />
+            </div>
+            <div class="field">
+              <label for="tk-total">Total Price (₹)</label>
+              <input id="tk-total" class="input" type="number" min="1" value="1999" />
+            </div>
+            <div class="field">
+              <label for="tk-adv">Advance % Now</label>
+              <select id="tk-adv" class="input">
+                <option value="50" selected>50% Advance Now</option>
+                <option value="100">100% Full Payment</option>
+                <option value="25">25% Booking Token</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tk-wa">Your WhatsApp Number (91 + 10 digits)</label>
+              <input id="tk-wa" class="input" inputmode="numeric" />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="tk-download-svg">Download QR SVG</button>
+            <button type="button" class="btn btn-secondary" id="tk-copy-wa">Copy WhatsApp Link</button>
+            <button type="button" class="btn btn-ghost" onclick="window.print()">Print / Save PDF Quote</button>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <div class="invoice-box" id="tk-invoice">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
+              <div>
+                <h3 id="out-biz">SkillCraft Studio</h3>
+                <div style="font-size:0.8rem;color:#475569;">Prepared for: <strong id="out-client">Sample Client</strong></div>
+              </div>
+              <span style="background:#dcfce7;color:#166534;padding:4px 8px;border-radius:6px;font-size:0.75rem;font-weight:700;">UPI QUOTE</span>
+            </div>
+            <div class="invoice-row"><span>Service</span><strong id="out-service">Same-Day Business Website</strong></div>
+            <div class="invoice-row"><span>Total Package</span><strong id="out-total">₹1,999</strong></div>
+            <div class="invoice-row"><span>Payable Now (<span id="out-pct">50</span>%)</span><strong style="color:#059669;" id="out-now">₹1,000</strong></div>
+            <div class="invoice-row"><span>Balance on Delivery</span><strong id="out-rem">₹999</strong></div>
+            <div style="text-align:center;margin-top:14px;">
+              <div id="out-qr" style="display:inline-block;"></div>
+              <div style="font-family:monospace;font-size:0.85rem;margin-top:4px;" id="out-vpa"></div>
+              <div style="font-size:0.76rem;color:#475569;">Scan with PhonePe / GPay / Paytm / Kotak</div>
+            </div>
+          </div>
+
+          <div class="no-print" style="margin-top:14px;display:grid;gap:8px;">
+            <a id="out-upi-btn" class="btn btn-primary btn-full" href="#">Open UPI App &amp; Test Pay</a>
+            <a id="out-wa-btn" class="btn btn-secondary btn-full" href="#">Send Quote on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel no-print" style="margin-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <h3 style="margin:0 0 4px;">Want All 3 Ready-Made Client Website Templates + Pitch Vault?</h3>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">
+            Preview Clinic, Gym/Salon &amp; Coaching templates or unlock the full pack for ₹299 via Kotak UPI.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="./templates/clinic-template.html" class="btn btn-secondary btn-sm">Preview Clinic Template</a>
+          <a href="./index.html#packs" class="btn btn-primary btn-sm">Unlock Pack (₹299)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./qr.js"></script>
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.APP_CONFIG || {};
+      const el = (id) => document.getElementById(id);
+      el("tk-biz").value = cfg.upiPayeeName || cfg.brandName || "SkillCraft Studio";
+      el("tk-vpa").value = cfg.upiId || "";
+      el("tk-wa").value = cfg.whatsappNumber || "";
+
+      let latestSvg = "";
+      let latestWaUrl = "";
+
+      function render() {
+        const biz = el("tk-biz").value.trim() || "Business";
+        const vpa = el("tk-vpa").value.trim() || "yourname@upi";
+        const client = el("tk-client").value.trim() || "Client";
+        const service = el("tk-service").value.trim() || "Service";
+        const total = Math.max(1, Number(el("tk-total").value || 0));
+        const pct = Number(el("tk-adv").value || 50);
+        const now = Math.round((total * pct) / 100);
+        const rem = Math.max(0, total - now);
+        const wa = el("tk-wa").value.replace(/\D/g, "");
+
+        el("out-biz").textContent = biz;
+        el("out-client").textContent = client;
+        el("out-service").textContent = service;
+        el("out-total").textContent = "₹" + total.toLocaleString("en-IN");
+        el("out-pct").textContent = String(pct);
+        el("out-now").textContent = "₹" + now.toLocaleString("en-IN");
+        el("out-rem").textContent = "₹" + rem.toLocaleString("en-IN");
+        el("out-vpa").textContent = vpa;
+
+        const upiParams = new URLSearchParams({ pa: vpa, pn: biz, am: String(now), cu: "INR", tn: service.slice(0, 50) });
+        const upiUri = "upi://pay?" + upiParams.toString();
+        el("out-upi-btn").href = upiUri;
+
+        if (window.SkillCraftQR) {
+          latestSvg = window.SkillCraftQR.generateSvg(upiUri, 180);
+          el("out-qr").innerHTML = latestSvg;
+        }
+
+        const msg = `Hi ${client}! Quote from ${biz}:\nService: ${service}\nTotal: ₹${total}\n${pct}% Advance: ₹${now}\nUPI ID: ${vpa}`;
+        latestWaUrl = (wa ? `https://wa.me/${wa}?text=` : "https://wa.me/?text=") + encodeURIComponent(msg);
+        el("out-wa-btn").href = latestWaUrl;
+      }
+
+      ["tk-biz", "tk-vpa", "tk-client", "tk-service", "tk-total", "tk-adv", "tk-wa"].forEach((id) => {
+        el(id).addEventListener("input", render);
+      });
+
+      el("tk-download-svg").addEventListener("click", () => {
+        if (!latestSvg) return;
+        const blob = new Blob([latestSvg], { type: "image/svg+xml" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "upi-quote-qr.svg";
+        a.click();
+      });
+
+      el("tk-copy-wa").addEventListener("click", () => {
+        if (!latestWaUrl) return;
+        navigator.clipboard?.writeText(latestWaUrl);
+        const t = el("toast");
+        t.textContent = "WhatsApp Quote Link copied";
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2200);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

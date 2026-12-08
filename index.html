@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillCraft Studio &amp; Academy — Fast Websites, Lead Systems &amp; Tech Courses</title>
+  <meta name="description" content="Same-day mobile landing pages, WhatsApp booking flows for local businesses &amp; creators, and practical ethical tech &amp; computer courses." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" id="brand-mark">SC</span>
+        <span data-brand-name>SkillCraft Studio &amp; Academy</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#demos">Live Demos</a>
+        <a href="#packages">Packages</a>
+        <a href="#packs">Digital Packs</a>
+        <a href="#courses">Tech Courses</a>
+        <a href="./toolkit.html">Free Toolkit</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="./toolkit.html" class="btn btn-secondary btn-sm">Free QR Tool</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="open-setup-btn" title="Configure Brand, WhatsApp &amp; UPI">
+          Setup
+        </button>
+        <a href="#packs" class="btn btn-primary btn-sm">Shop Packs</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="pill" id="turnaround-badge">Same-Day &amp; 24h Express Delivery Available</span>
+        <div class="hero-grid">
+          <div>
+            <h1>High-Converting Websites, Lead Systems &amp; Ethical Tech Courses</h1>
+            <p>
+              Built for Indian clinics, gyms, salons, coaching institutes, creators &amp; students.
+              Preview your niche demo live, launch fast with direct WhatsApp lead capture, or master practical computer &amp; ethical tech skills.
+            </p>
+            <div class="hero-cta">
+              <a href="#demos" class="btn btn-primary">Test Live Niche Demos</a>
+              <a href="#packs" class="btn btn-secondary">Digital Packs (₹199+)</a>
+              <a href="./toolkit.html" class="btn btn-secondary">Free Business QR &amp; Quote Tool</a>
+              <a id="hero-wa-btn" href="#contact" class="btn btn-ghost">Chat on WhatsApp</a>
+            </div>
+            <div class="trust-strip">
+              <div class="trust-item">
+                <strong>4–24 hrs</strong>
+                <span>Fast Turnaround</span>
+              </div>
+              <div class="trust-item">
+                <strong>₹0 Host</strong>
+                <span>Zero Server Cost Option</span>
+              </div>
+              <div class="trust-item">
+                <strong>Direct UPI</strong>
+                <span>50% Advance / Instant</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Interactive Niche Live Demos</h2>
+            <p>Pick a business category to preview the mobile lead engine and test the WhatsApp flow.</p>
+          </div>
+        </div>
+        <div id="niche-tabs" class="tabs" role="tablist" aria-label="Business niches"></div>
+        <div id="niche-stage" class="demo-shell"></div>
+      </div>
+    </section>
+
+    <section id="packages" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Transparent Service Packages</h2>
+            <p>Start with 50% UPI advance; pay remaining 50% only after seeing your live preview.</p>
+          </div>
+        </div>
+        <div id="packages-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section id="packs" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Instant Digital Packs &amp; Templates</h2>
+            <p>Download-ready templates, outreach playbooks, and automation scripts with instant Kotak UPI checkout.</p>
+          </div>
+        </div>
+        <div id="packs-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section id="courses" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Ethical Tech, Cybersecurity &amp; Computer Courses</h2>
+            <p>Practical, 100% legal &amp; beginner-friendly training designed for Android + PC learners.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div id="course-categories" class="tabs" style="margin-bottom:0;"></div>
+          <div class="search-wrap">
+            <input id="course-search" class="input" type="search" placeholder="Search courses (Linux, Python, Web...)" aria-label="Search courses" />
+          </div>
+        </div>
+
+        <div id="courses-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="split-2">
+          <div class="panel">
+            <h2 style="margin:0 0 6px;">Quick Target &amp; Revenue Planner</h2>
+            <p style="margin:0 0 14px;color:var(--text-muted);font-size:0.9rem;">
+              Model daily/weekly revenue across client projects and course enrollments.
+            </p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="calc-clients">Service Clients Closed</label>
+                <input id="calc-clients" class="input" type="number" min="0" value="3" />
+              </div>
+              <div class="field">
+                <label for="calc-ticket">Average Package Price (₹)</label>
+                <input id="calc-ticket" class="input" type="number" min="0" step="100" value="1999" />
+              </div>
+              <div class="field">
+                <label for="calc-courses">Course Enrollments</label>
+                <input id="calc-courses" class="input" type="number" min="0" value="2" />
+              </div>
+              <div class="field">
+                <label for="calc-course-price">Average Course Price (₹)</label>
+                <input id="calc-course-price" class="input" type="number" min="0" step="50" value="499" />
+              </div>
+            </div>
+            <div class="kpi-box">
+              <div style="font-size:0.82rem;color:#a7f3d0;">Projected Total Revenue</div>
+              <strong id="calc-output">₹6,995</strong>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 style="margin:0 0 6px;">Start Your Project or Course Inquiry</h2>
+            <p style="margin:0 0 14px;color:var(--text-muted);font-size:0.9rem;">
+              Submit your details to open a pre-filled WhatsApp message directly.
+            </p>
+            <form id="inquiry-form" class="form-grid">
+              <div class="field">
+                <label for="inq-name">Your Name</label>
+                <input id="inq-name" class="input" type="text" placeholder="e.g., Rahul Sharma" required />
+              </div>
+              <div class="field">
+                <label for="inq-biz">Business Name or Course Interest</label>
+                <input id="inq-biz" class="input" type="text" placeholder="e.g., Smile Dental Clinic / Linux Course" required />
+              </div>
+              <div class="field">
+                <label for="inq-goal">What Do You Need?</label>
+                <select id="inq-goal" class="input">
+                  <option value="Same-Day Launch Pack (₹1,999)">Same-Day Launch Pack (₹1,999)</option>
+                  <option value="Local Business Lead Engine (₹3,999)">Local Business Lead Engine (₹3,999)</option>
+                  <option value="Creator &amp; Course Funnel Stack (₹5,999)">Creator &amp; Course Funnel Stack (₹5,999)</option>
+                  <option value="Ethical Tech / Computer Course Enrollment">Ethical Tech / Computer Course Enrollment</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Send Inquiry on WhatsApp</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div id="footer-meta">SkillCraft Studio &amp; Academy</div>
+      <div style="margin-top:6px;">
+        All technical &amp; cybersecurity courses are strictly for defensive, legal, and educational use only.
+      </div>
+    </div>
+  </footer>
+
+  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">Modal</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./qr.js"></script>
+  <script src="./config.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

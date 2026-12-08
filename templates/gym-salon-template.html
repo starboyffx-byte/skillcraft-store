@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronPulse Gym &amp; Unisex Studio — Trial Pass</title>
+  <style>
+    body{margin:0;font-family:system-ui,sans-serif;background:#110e09;color:#f8fafc;line-height:1.5}
+    .wrap{max-width:720px;margin:0 auto;padding:20px}
+    .card{background:#1c1710;border:1px solid rgba(245,158,11,.25);border-radius:14px;padding:18px;margin-bottom:16px}
+    .btn{display:block;text-align:center;padding:12px 16px;border-radius:10px;font-weight:700;text-decoration:none;background:#f59e0b;color:#1c1917;border:none;width:100%;cursor:pointer}
+    input,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(245,158,11,.3);background:#120e08;color:#fff;margin:6px 0 12px;box-sizing:border-box}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <small style="color:#fbbf24;font-weight:700;">GYM &amp; SALON TEMPLATE</small>
+      <h1 style="margin:6px 0;">IronPulse Fitness &amp; Grooming Studio</h1>
+      <p style="color:#cbd5e1;margin:0;">Claim Your 7-Day Trial Pass or Festive Combo Offer</p>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0;">Plans</h2>
+      <p>7-Day Trial Pass — <strong>₹299</strong></p>
+      <p>Monthly Transformation Membership — <strong>₹1,499</strong></p>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0;">Claim Pass on WhatsApp</h2>
+      <form id="f">
+        <label>Your Name</label><input id="n" required placeholder="Amit Kumar" />
+        <label>Plan</label><select id="p"><option>7-Day Trial (₹299)</option><option>Monthly Pro (₹1,499)</option></select>
+        <button class="btn" type="submit">Claim Offer Now</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    const WA_NUMBER = "918789221890";
+    document.getElementById("f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = `Hi! Claiming ${document.getElementById("p").value} for ${document.getElementById("n").value}.`;
+      location.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    });
+  </script>
+</body>
+</html>
